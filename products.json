@@ -1,0 +1,114 @@
+{
+  "discord": "https://discord.gg/5AmDjDsQ2",
+  "products": [
+    {
+      "name": "ACC CLONE 50M",
+      "badge": "Gói Tiêu Chuẩn",
+      "vip": false,
+      "status": "Còn hàng",
+      "desc": "Lv 33-55, phù hợp kéo lão bản hoặc ship xu, hoặc trải nghiệm trang bị cao cấp mà không lo thiếu xu.",
+      "specs": [
+        {
+          "label": "Tài sản sẵn có",
+          "value": "50,000,000"
+        },
+        {
+          "label": "Tình trạng",
+          "value": "Còn hàng"
+        }
+      ],
+      "features": [
+        "Acc cày sạch 100%, không phần mềm thứ 3",
+        "Đổi mật khẩu & bảo mật đầy đủ",
+        "Giao acc ngay sau khi chuyển khoản"
+      ],
+      "price": "170.000",
+      "unit": "đ",
+      "priceNote": "",
+      "button": "MUA GÓI 50M QUA DISCORD",
+      "image": "anh-50m.jpg",
+      "imagePosition": "center"
+    },
+    {
+      "name": "ACC CLONE 100M",
+      "badge": "Gói Siêu Tiết Kiệm",
+      "vip": true,
+      "vipLabel": "★ BÁN CHẠY",
+      "status": "Còn hàng",
+      "desc": "Lv 33-55, phù hợp kéo lão bản hoặc ship xu, hoặc trải nghiệm trang bị cao cấp mà không lo thiếu xu.",
+      "specs": [
+        {
+          "label": "Tài sản sẵn có",
+          "value": "100,000,000"
+        },
+        {
+          "label": "Tình trạng",
+          "value": "Còn hàng"
+        }
+      ],
+      "features": [
+        "Tiết kiệm ngay 60.000đ so với mua lẻ 2 acc",
+        "Đổi mật khẩu & bảo mật đầy đủ",
+        "Giao acc ngay sau khi chuyển khoản"
+      ],
+      "price": "280.000",
+      "unit": "đ",
+      "priceNote": "",
+      "button": "MUA GÓI 100M QUA DISCORD",
+      "image": "anh-100m.jpg",
+      "imagePosition": "center",
+      "imageTransform": "scaleX(-1)",
+      "imageOrigin": "center"
+    },
+    {
+      "name": "SHIP XU",
+      "badge": "Dịch Vụ",
+      "vip": false,
+      "status": "Sẵn sàng",
+      "desc": "Ship xu giá rẻ, nhận qua Discord.",
+      "specs": [
+        {
+          "label": "Đơn giá",
+          "value": "8K / 1M"
+        },
+        {
+          "label": "Tình trạng",
+          "value": "Sẵn sàng"
+        }
+      ],
+      "features": [],
+      "price": "8.000",
+      "unit": "đ",
+      "priceNote": " / 1M",
+      "button": "ĐẶT SHIP XU QUA DISCORD",
+      "image": "anh-ship-xu.jpg",
+      "imagePosition": "center"
+    },
+    {
+      "name": "CÀY SAFE BOX",
+      "badge": "Dịch Vụ",
+      "vip": false,
+      "status": "Sẵn sàng",
+      "desc": "Cày safe box, giao nhanh trong 2-3 ngày.",
+      "specs": [
+        {
+          "label": "Thời gian giao",
+          "value": "2-3 ngày"
+        },
+        {
+          "label": "Tình trạng",
+          "value": "Sẵn sàng"
+        }
+      ],
+      "features": [],
+      "price": "850.000",
+      "unit": "đ",
+      "priceNote": "",
+      "button": "ĐẶT CÀY SAFE BOX QUA DISCORD",
+      "image": "anh-safebox.jpg",
+      "imagePosition": "center",
+      "imageTransform": "translateX(12%) scale(1.12)",
+      "imageOrigin": "right center"
+    }
+  ]
+}

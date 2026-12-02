@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TyroneDFshop | Kho Acc Clone Delta Force</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpolygon points='9,0 48,0 48,39 39,48 0,48 0,9' fill='%2300f59b'/%3E%3Cpath d='M24 9 L40.5 39.5 H7.5 Z' fill='none' stroke='%2305080c' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M18 27 H30 M24 27 V36' fill='none' stroke='%2305080c' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background:#070b10; color:#f1f5f9; min-height:100vh; display:flex; flex-direction:column; }
+  .bg-art { position:fixed; inset:0; background:url('https://cdn.akamai.steamstatic.com/steam/apps/2507950/library_hero.jpg') center top / cover no-repeat; opacity:.35; z-index:-2; }
+  .bg-grid { position:fixed; inset:0; z-index:-1;
+    background-image: radial-gradient(circle at 50% 10%, rgba(0,245,155,.12), rgba(7,11,16,.94) 70%), linear-gradient(rgba(0,245,155,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,155,.04) 1px, transparent 1px);
+    background-size: 100% 100%, 32px 32px, 32px 32px; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 20px; width:100%; }
+  header { background:rgba(7,11,16,.88); border-bottom:1px solid rgba(255,255,255,.1); backdrop-filter:blur(10px); position:sticky; top:0; z-index:20; }
+  .nav { height:66px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-weight:800; font-size:22px; letter-spacing:1px; }
+  .logo-box { background:#00f59b; color:#05080c; width:34px; height:34px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:16px; clip-path:polygon(18% 0,100% 0,100% 82%,82% 100%,0 100%,0 18%); }
+  .logo span { color:#00f59b; }
+  .btn-dc { background:#5865F2; color:#fff; text-decoration:none; font-size:13px; font-weight:700; padding:9px 16px; border-radius:6px; }
+  .btn-dc:hover { background:#4752c4; }
+  main { flex:1; padding:48px 0 60px; }
+  .hero { text-align:center; max-width:650px; margin:0 auto 44px; }
+  .tag { display:inline-block; padding:5px 14px; font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#00f59b; background:rgba(0,245,155,.12); border:1px solid rgba(0,245,155,.35); margin-bottom:14px; }
+  h1 { font-size:40px; font-weight:900; text-transform:uppercase; line-height:1.15; margin-bottom:12px; }
+  h1 span { color:#00f59b; }
+  .hero p { color:#94a3b8; font-size:15px; line-height:1.6; }
+  .grid { display:grid; grid-template-columns:1fr; gap:26px; max-width:860px; margin:0 auto 48px; }
+  @media (max-width:720px) { .grid, .steps { grid-template-columns:1fr !important; } h1 { font-size:30px; } }
+  .card { background:rgba(13,19,28,.92); border:1px solid rgba(255,255,255,.12); display:flex; flex-direction:column; overflow:hidden; position:relative; clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px)); transition:.25s; }
+  .card:hover { transform:translateY(-4px); }
+  .card.vip { border:1.5px solid #00f59b; box-shadow:0 0 30px rgba(0,245,155,.15); }
+  .card-img { position:absolute; inset:0; z-index:0; background:linear-gradient(135deg,#0f172a,#064e3b); }
+  .card-img img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card-img::after { content:""; position:absolute; inset:0; background:linear-gradient(to right, rgba(13,19,28,.95) 0%, rgba(13,19,28,.85) 34%, rgba(13,19,28,.08) 62%, rgba(13,19,28,0) 100%); }
+  .badge { position:absolute; top:12px; left:12px; z-index:2; background:rgba(7,11,16,.85); border:1px solid rgba(255,255,255,.2); font-size:11px; font-weight:700; padding:4px 10px; text-transform:uppercase; }
+  .badge-vip { position:absolute; top:12px; right:20px; z-index:2; background:#00f59b; color:#05080c; font-size:11px; font-weight:800; padding:4px 10px; text-transform:uppercase; }
+  .card-body { position:relative; z-index:1; width:54%; padding:54px 30px 28px; flex:1; display:flex; flex-direction:column; justify-content:space-between; }
+  .title-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .title-row h2 { font-size:24px; font-weight:800; }
+  .status { font-size:12px; font-weight:700; color:#00f59b; }
+  .desc { font-size:13.5px; color:#94a3b8; margin-bottom:16px; line-height:1.5; }
+  .specs { display:grid; grid-template-columns:1fr 1fr; gap:10px; background:rgba(5,8,13,.8); border:1px solid rgba(255,255,255,.08); padding:12px; margin-bottom:16px; }
+  .specs small { display:block; font-size:11px; color:#64748b; text-transform:uppercase; }
+  .specs strong { font-size:15px; color:#00f59b; }
+  .specs strong.w { color:#fff; }
+  .list { list-style:none; margin-bottom:22px; }
+  .list li { font-size:13.5px; color:#cbd5e1; margin-bottom:8px; display:flex; gap:8px; }
+  .tick { color:#00f59b; font-weight:900; }
+  .footer-card { border-top:1px solid rgba(255,255,255,.1); padding-top:16px; }
+  .price-box { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
+  .price { font-size:32px; font-weight:900; }
+  .price span { font-size:18px; color:#00f59b; }
+  .old { font-size:13px; color:#64748b; text-decoration:line-through; }
+  .btn-buy { display:block; width:100%; text-align:center; padding:14px; background:#1e293b; color:#fff; border:1px solid #00f59b; text-decoration:none; font-weight:800; font-size:15px; text-transform:uppercase; letter-spacing:.8px; transition:.2s; }
+  .btn-buy:hover { background:#00f59b; color:#05080c; }
+  .btn-buy.hot { background:#00f59b; color:#05080c; }
+  .btn-buy.hot:hover { background:#34ffb4; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:860px; margin:0 auto; }
+  .step { background:rgba(13,19,28,.8); border:1px solid rgba(255,255,255,.1); padding:16px; }
+  .step b { color:#00f59b; font-size:13px; display:block; margin-bottom:4px; }
+  .step p { font-size:12.5px; color:#94a3b8; line-height:1.5; }
+  footer { border-top:1px solid rgba(255,255,255,.1); background:#05080c; padding:18px 0; font-size:12px; color:#64748b; text-align:center; }
+  footer a { color:#00f59b; text-decoration:none; }
+  h1, h2, .logo, .tag, .badge, .badge-vip, .price, .btn-buy, .btn-dc, .step b, .status, .specs strong { font-family: 'Chakra Petch', 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif; }
+  @media (max-width:720px) {
+    .card-body { width:100%; padding:150px 24px 24px; }
+    .card-img::after { background:linear-gradient(to bottom, rgba(13,19,28,.1) 0%, rgba(13,19,28,.75) 42%, rgba(13,19,28,.94) 100%); }
+  }
+</style>
+</head>
+<body>
+<div class="bg-art"></div>
+<div class="bg-grid"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><svg class="logo-svg" width="40" height="40" viewBox="0 0 48 48" aria-label="TyroneDFshop"><polygon points="9,0 48,0 48,39 39,48 0,48 0,9" fill="#00f59b"/><path d="M24 9 L40.5 39.5 H7.5 Z" fill="none" stroke="#05080c" stroke-width="3.4" stroke-linejoin="round"/><path d="M18 27 H30 M24 27 V36" fill="none" stroke="#05080c" stroke-width="3.4" stroke-linecap="square"/></svg><div>TYRONE<span>DF</span>SHOP</div></a>
+    <a href="https://discord.gg/5AmDjDsQ2" target="_blank" rel="noopener" class="btn-dc">VÀO DISCORD SHOP</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="tag">● G.T.I. BLACK MARKET • UY TÍN #1</div>
+    <h1>KHO ACC CLONE <span>DELTA FORCE</span></h1>
+    <p>Cung cấp tài khoản sẵn tài sản Tekniq Alloy số lượng lớn, trắng thông tin. Bấm chọn gói bên dưới để chuyển thẳng sang <b>Server Discord</b> và nhận acc ngay.</p>
+  </div>
+
+  <div class="grid" id="grid"><p style="color:#94a3b8;text-align:center;grid-column:1/-1">Đang tải...</p></div>
+
+  <div class="steps">
+    <div class="step"><b>BƯỚC 1</b><p>Chọn gói acc phù hợp và bấm nút mua để vào Discord.</p></div>
+    <div class="step"><b>BƯỚC 2</b><p>Mở ticket trong server, báo gói đã chọn cho admin.</p></div>
+    <div class="step"><b>BƯỚC 3</b><p>Chuyển khoản theo hướng dẫn và nhận acc ngay.</p></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 TyroneDFshop • <a href="https://discord.gg/5AmDjDsQ2" target="_blank" rel="noopener">Discord hỗ trợ</a></div>
+</footer>
+<script>
+  // Dữ liệu giá/option nằm trong file products.json. Chỉ cần sửa file đó, không sửa file này.
+  (function () {
+    var COLORS = [['#064e3b', '#00f59b'], ['#0c4a6e', '#38bdf8'], ['#4c1d95', '#a78bfa'], ['#7c2d12', '#fb923c']];
+    var grid = document.getElementById('grid');
+    function esc(t) {
+      return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function fallback(k) {
+      var c = COLORS[k % COLORS.length];
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="#070b10"/></linearGradient></defs>' +
+        '<rect width="600" height="300" fill="url(#g)"/>' +
+        '<text x="300" y="165" font-family="Arial Black,Arial" font-size="54" font-weight="900" fill="' + c[1] + '" text-anchor="middle">DELTA FORCE</text></svg>';
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+    function card(p, d) {
+      var specs = (p.specs || []).map(function (s, i) {
+        return '<div><small>' + esc(s.label) + '</small><strong' + (i === 1 ? ' class="w"' : '') + '>' + esc(s.value) + '</strong></div>';
+      }).join('');
+      var feats = (p.features && p.features.length)
+        ? '<ul class="list">' + p.features.map(function (f) { return '<li><span class="tick">✔</span> ' + esc(f) + '</li>'; }).join('') + '</ul>' : '';
+      return '<div class="card' + (p.vip ? ' vip' : '') + '">' +
+        '<div class="card-img"><span class="badge">' + esc(p.badge) + '</span>' +
+        (p.vip ? '<span class="badge-vip">' + esc(p.vipLabel || '★ BÁN CHẠY') + '</span>' : '') +
+        '<img class="rnd" alt="' + esc(p.name) + '"></div>' +
+        '<div class="card-body"><div>' +
+        '<div class="title-row"><h2>' + esc(p.name) + '</h2><span class="status">● ' + esc(p.status || 'Còn hàng') + '</span></div>' +
+        '<p class="desc">' + esc(p.desc) + '</p>' +
+        '<div class="specs">' + specs + '</div>' + feats + '</div>' +
+        '<div class="footer-card"><div class="price-box"><div class="price">' + esc(p.price) + '<span>' + esc(p.unit || 'đ') + '</span>' + esc(p.priceNote || '') + '</div></div>' +
+        '<a href="' + esc(d) + '" target="_blank" rel="noopener" class="btn-buy' + (p.vip ? ' hot' : '') + '">' + esc(p.button) + ' →</a></div>' +
+        '</div></div>';
+    }
+    function render(data) {
+      var d = data.discord || '#';
+      document.querySelectorAll('.btn-dc, footer a').forEach(function (a) { a.href = d; });
+      var list = (data.products || []).filter(function (p) { return !p.hidden; });
+      grid.innerHTML = list.map(function (p) { return card(p, d); }).join('');
+      grid.querySelectorAll('img.rnd').forEach(function (img, k) {
+        var p = list[k];
+        img.style.objectPosition = p.imagePosition || 'center';
+        if (p.imageTransform) { img.style.transform = p.imageTransform; img.style.transformOrigin = p.imageOrigin || 'center'; }
+        img.onerror = function () { img.onerror = null; img.style.transform = 'none'; img.src = fallback(k); };
+        img.src = p.image;
+      });
+    }
+    fetch('products.json?v=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(render)
+      .catch(function () {
+        grid.innerHTML = '<p style="color:#fca5a5;text-align:center;grid-column:1/-1">Không tải được products.json (kiểm tra file JSON có bị sai dấu không, hoặc mở trang qua web thay vì mở file trực tiếp).</p>';
+      });
+  })();
+</script>
+</body>
+</html>
