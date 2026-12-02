@@ -71,6 +71,9 @@
     .card-body { width:100%; padding:150px 24px 24px; }
     .card-img::after { background:linear-gradient(to bottom, rgba(13,19,28,.1) 0%, rgba(13,19,28,.75) 42%, rgba(13,19,28,.94) 100%); }
   }
+  .notice { max-width:620px; margin:16px auto -10px; padding:12px 16px; border:1px solid #f59e0b; background:rgba(245,158,11,.12); color:#fde68a; font-size:14px; line-height:1.5; text-align:center; }
+  .notice[hidden] { display:none; }
+  .notice b { color:#fbbf24; }
 </style>
 </head>
 <body>
@@ -89,7 +92,8 @@
     <div class="tag">● G.T.I. BLACK MARKET • UY TÍN #1</div>
     <h1>KHO ACC CLONE <span>DELTA FORCE</span></h1>
     <p>Cung cấp tài khoản sẵn tài sản Tekniq Alloy số lượng lớn, trắng thông tin. Bấm chọn gói bên dưới để chuyển thẳng sang <b>Server Discord</b> và nhận acc ngay.</p>
-  </div><div style="max-width:620px;margin:18px auto 0;padding:12px 16px;border:1px solid #f59e0b;background:rgba(245,158,11,.12);color:#fde68a;font-size:14px;line-height:1.5;text-align:center;border-radius:4px;">⚠ <b style="color:#fbbf24">LƯU Ý:</b> Hiện tại game đang quét căng, giá có thể lên xuống hàng ngày.</div>
+    <div id="notice" class="notice" hidden></div>
+  </div>
 
   <div class="grid" id="grid"><p style="color:#94a3b8;text-align:center;grid-column:1/-1">Đang tải...</p></div>
 
@@ -141,6 +145,8 @@
     }
     function render(data) {
       var d = data.discord || '#';
+      var n = document.getElementById('notice');
+      if (data.notice) { n.innerHTML = '⚠ <b>LƯU Ý:</b> ' + esc(data.notice); n.hidden = false; } else { n.hidden = true; }
       document.querySelectorAll('.btn-dc, footer a').forEach(function (a) { a.href = d; });
       var list = (data.products || []).filter(function (p) { return !p.hidden; });
       grid.innerHTML = list.map(function (p) { return card(p, d); }).join('');
