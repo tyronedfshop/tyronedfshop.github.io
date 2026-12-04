@@ -4,7 +4,7 @@
   "products": [
     {
       "name": "ACC CLONE 50M",
-      "badge": "Gói Tiêu Chuẩn",
+      "badge": "ACC CLONEXU",
       "vip": false,
       "status": "Còn hàng",
       "desc": "Lv 33-55, phù hợp kéo lão bản hoặc ship xu, hoặc trải nghiệm trang bị cao cấp mà không lo thiếu xu.",
@@ -32,7 +32,7 @@
     },
     {
       "name": "ACC CLONE 100M",
-      "badge": "Gói Siêu Tiết Kiệm",
+      "badge": "ACC CLONE XU",
       "vip": true,
       "vipLabel": "★ BÁN CHẠY",
       "status": "Còn hàng",
@@ -62,7 +62,7 @@
       "imageOrigin": "center"
     },    {
       "name": "ACC CLONE 30M",
-      "badge": "Gói Nhập Môn",
+      "badge": "ACC CLONEXU",
       "vip": false,
       "status": "Còn hàng",
       "desc": "Lv 33-55, phù hợp kéo lão bản hoặc ship xu, hoặc trải nghiệm trang bị cao cấp mà không lo thiếu xu.",
