@@ -60,6 +60,27 @@
       "imagePosition": "center",
       "imageTransform": "scaleX(-1)",
       "imageOrigin": "center"
+    },    {
+      "name": "ACC CLONE 30M",
+      "badge": "Gói Nhập Môn",
+      "vip": false,
+      "status": "Còn hàng",
+      "desc": "Lv 33-55, phù hợp kéo lão bản hoặc ship xu, hoặc trải nghiệm trang bị cao cấp mà không lo thiếu xu.",
+      "specs": [
+        { "label": "Tài sản sẵn có", "value": "30,000,000" },
+        { "label": "Tình trạng", "value": "Còn hàng" }
+      ],
+      "features": [
+        "Acc cày sạch 100%, không phần mềm thứ 3",
+        "Đổi mật khẩu & bảo mật đầy đủ",
+        "Giao acc ngay sau khi chuyển khoản"
+      ],
+      "price": 90.000",
+      "unit": "đ",
+      "priceNote": "",
+      "button": "MUA GÓI 30M QUA DISCORD",
+      "image": "anh-50m.jpg",
+      "imagePosition": "center"
     },
     {
       "name": "SHIP XU",
