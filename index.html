@@ -74,6 +74,44 @@
   .notice { max-width:620px; margin:16px auto -10px; padding:12px 16px; border:1px solid #f59e0b; background:rgba(245,158,11,.12); color:#fde68a; font-size:14px; line-height:1.5; text-align:center; }
   .notice[hidden] { display:none; }
   .notice b { color:#fbbf24; }
+  .guns-wrap { max-width:860px; margin:0 auto 48px; }
+  .guns-wrap[hidden] { display:none; }
+  .sec-title { font-size:26px; font-weight:800; text-transform:uppercase; text-align:center; margin-bottom:6px; }
+  .sec-title span { color:#00f59b; }
+  .sec-sub { text-align:center; color:#94a3b8; font-size:14px; margin-bottom:20px; }
+  .guns { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:720px) { .guns { grid-template-columns:1fr; } }
+  .gun { background:rgba(13,19,28,.92); border:1px solid rgba(255,255,255,.12); padding:16px 18px; display:flex; flex-direction:column; gap:10px; }
+  .gun-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .gun-top b { font-size:18px; }
+  .gun-tag { font-size:11px; font-weight:700; padding:3px 8px; color:#00f59b; border:1px solid rgba(0,245,155,.4); text-transform:uppercase; }
+  .gun p { font-size:13.5px; color:#94a3b8; line-height:1.5; }
+  .gun-code { display:flex; gap:8px; align-items:stretch; }
+  .gun-code code { flex:1; background:rgba(5,8,13,.85); border:1px dashed rgba(0,245,155,.5); color:#00f59b; padding:10px 12px; font-size:14px; word-break:break-all; font-family:Consolas,monospace; }
+  .gun-code button, .gun .btn-buy { cursor:pointer; background:#1e293b; color:#fff; border:1px solid #00f59b; padding:0 14px; font-weight:700; font-size:13px; }
+  .gun-code button:hover { background:#00f59b; color:#05080c; }
+  .gun-price { font-size:22px; font-weight:800; }
+  .gun-price span { color:#00f59b; font-size:15px; }
+  .gun .btn-buy { display:block; text-align:center; padding:11px; text-decoration:none; }
+  .vault { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px 26px; background:rgba(13,19,28,.92); border:1.5px solid #00f59b; box-shadow:0 0 30px rgba(0,245,155,.15); }
+  .vault .sec-title { text-align:left; margin:0 0 4px; }
+  .vault .sec-sub { text-align:left; margin:0; }
+  .btn-view { cursor:pointer; background:#00f59b; color:#05080c; border:0; padding:13px 34px; font-weight:800; font-size:16px; letter-spacing:.8px; text-transform:uppercase; font-family:inherit; }
+  .btn-view:hover { background:#34ffb4; }
+  @media (max-width:560px) { .vault { flex-direction:column; align-items:stretch; text-align:center; } .vault .sec-title, .vault .sec-sub { text-align:center; } }
+  .modal { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.75); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .modal[hidden] { display:none; }
+  .modal-box { width:100%; max-width:780px; max-height:88vh; overflow:auto; background:#0d131c; border:1.5px solid #00f59b; padding:18px 20px 22px; }
+  .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:20px; }
+  .modal-head button { cursor:pointer; background:transparent; color:#fff; border:1px solid rgba(255,255,255,.25); width:34px; height:34px; font-size:16px; }
+  .gun-search { width:100%; margin-bottom:14px; padding:11px 12px; background:rgba(5,8,13,.85); border:1px solid rgba(255,255,255,.15); color:#fff; font-size:14px; font-family:inherit; }
+  #guns { display:block; }
+  .gun-group { margin-bottom:24px; }
+  .gun-group-title { font-size:17px; font-weight:800; text-transform:uppercase; color:#00f59b; padding:8px 12px; margin-bottom:12px; border-left:3px solid #00f59b; background:rgba(0,245,155,.08); font-family:'Chakra Petch','Be Vietnam Pro',Arial,sans-serif; }
+  .gun-group-title small { color:#94a3b8; font-weight:600; font-size:13px; }
+  .guns-list { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px) { .guns-list { grid-template-columns:1fr; } }
+  .steps ~ .guns-wrap { margin-top:44px; margin-bottom:0; }
 </style>
 </head>
 <body>
@@ -97,10 +135,25 @@
 
   <div class="grid" id="grid"><p style="color:#94a3b8;text-align:center;grid-column:1/-1">Đang tải...</p></div>
 
+  <div class="modal" id="gunsModal" hidden>
+    <div class="modal-box">
+      <div class="modal-head"><b id="gunsModalTitle">CODE SÚNG THẦN KHÍ</b><button type="button" id="gunsClose" aria-label="Đóng">✕</button></div>
+      <input id="gunsSearch" class="gun-search" type="text" placeholder="Tìm tên súng...">
+      <div class="guns" id="guns"></div>
+    </div>
+  </div>
+
   <div class="steps">
     <div class="step"><b>BƯỚC 1</b><p>Chọn gói acc phù hợp và bấm nút mua để vào Discord.</p></div>
     <div class="step"><b>BƯỚC 2</b><p>Mở ticket trong server, báo gói đã chọn cho admin.</p></div>
     <div class="step"><b>BƯỚC 3</b><p>Chuyển khoản theo hướng dẫn và nhận acc ngay.</p></div>
+  </div>
+
+  <div class="guns-wrap" id="gunsWrap" hidden>
+    <div class="vault">
+      <div><h3 class="sec-title" id="gunsTitle">CODE SÚNG THẦN KHÍ</h3><p class="sec-sub" id="gunsSub"></p></div>
+      <button type="button" class="btn-view" id="gunsOpen">XEM</button>
+    </div>
   </div>
 </main>
 
@@ -130,7 +183,7 @@
         return '<div><small>' + esc(s.label) + '</small><strong' + (i === 1 ? ' class="w"' : '') + '>' + esc(s.value) + '</strong></div>';
       }).join('');
       var feats = (p.features && p.features.length)
-        ? '<ul class="list">' + p.features.map(function (f) { return '<li><span class="tick">✔</span> ' + esc(f) + '</li>'; }).join('') + '</ul>' : '';
+        ? '<ul class="list">' + p.features.filter(function (f) { return f && String(f).trim(); }).map(function (f) { return '<li><span class="tick">✔</span> ' + esc(f) + '</li>'; }).join('') + '</ul>' : '';
       return '<div class="card' + (p.vip ? ' vip' : '') + '">' +
         '<div class="card-img"><span class="badge">' + esc(p.badge) + '</span>' +
         (p.vip ? '<span class="badge-vip">' + esc(p.vipLabel || '★ BÁN CHẠY') + '</span>' : '') +
@@ -143,8 +196,64 @@
         '<a href="' + esc(d) + '" target="_blank" rel="noopener" class="btn-buy' + (p.vip ? ' hot' : '') + '">' + esc(p.button) + ' →</a></div>' +
         '</div></div>';
     }
+    function renderGuns(data) {
+      var list = (data.guns || []).filter(function (g) { return !g.hidden; });
+      var wrap = document.getElementById('gunsWrap');
+      if (!list.length) { wrap.hidden = true; return; }
+      wrap.hidden = false;
+      var title = data.gunsTitle || 'CODE SÚNG THẦN KHÍ';
+      document.getElementById('gunsTitle').textContent = title;
+      document.getElementById('gunsModalTitle').textContent = title;
+      document.getElementById('gunsSub').textContent = data.gunsSub || '';
+      var box = document.getElementById('guns');
+      // chia nhóm theo "tag"; thứ tự nhóm lấy từ "gunGroups" trong products.json
+      var groups = {}, order = (data.gunGroups || []).slice();
+      list.forEach(function (g, i) {
+        var k = g.tag || 'Khác';
+        if (!groups[k]) { groups[k] = []; if (order.indexOf(k) < 0) order.push(k); }
+        groups[k].push(i);
+      });
+      box.innerHTML = order.filter(function (k) { return groups[k]; }).map(function (k) {
+        return '<section class="gun-group"><h4 class="gun-group-title">' + esc(k) + ' <small>(' + groups[k].length + ')</small></h4><div class="guns-list">' +
+          groups[k].map(function (i) {
+            var g = list[i];
+            return '<div class="gun" data-name="' + esc((g.name + ' ' + (g.desc || '')).toLowerCase()) + '"><div class="gun-top"><b>' + esc(g.name) + '</b></div>' +
+              (g.desc ? '<p>' + esc(g.desc) + '</p>' : '') +
+              '<div class="gun-code"><code>' + esc(g.code) + '</code><button type="button" data-i="' + i + '">Sao chép</button></div></div>';
+          }).join('') + '</div></section>';
+      }).join('');
+      box.querySelectorAll('button[data-i]').forEach(function (btn) {
+        btn.onclick = function () {
+          var code = list[btn.getAttribute('data-i')].code;
+          var done = function () { btn.textContent = 'Đã chép ✓'; setTimeout(function () { btn.textContent = 'Sao chép'; }, 1500); };
+          if (navigator.clipboard) { navigator.clipboard.writeText(code).then(done, done); }
+          else { var t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+        };
+      });
+      var modal = document.getElementById('gunsModal'), search = document.getElementById('gunsSearch');
+      function filter() {
+        var q = search.value.trim().toLowerCase();
+        box.querySelectorAll('.gun-group').forEach(function (grp) {
+          var shown = 0;
+          grp.querySelectorAll('.gun').forEach(function (el) {
+            var ok = el.getAttribute('data-name').indexOf(q) > -1;
+            el.style.display = ok ? '' : 'none';
+            if (ok) shown++;
+          });
+          grp.style.display = shown ? '' : 'none';
+        });
+      }
+      function open() { modal.hidden = false; document.body.style.overflow = 'hidden'; search.value = ''; filter(); }
+      function close() { modal.hidden = true; document.body.style.overflow = ''; }
+      document.getElementById('gunsOpen').onclick = open;
+      document.getElementById('gunsClose').onclick = close;
+      modal.onclick = function (e) { if (e.target === modal) close(); };
+      search.oninput = filter;
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    }
     function render(data) {
       var d = data.discord || '#';
+      renderGuns(data);
       var n = document.getElementById('notice');
       if (data.notice) { n.innerHTML = '⚠ <b>LƯU Ý:</b> ' + esc(data.notice); n.hidden = false; } else { n.hidden = true; }
       document.querySelectorAll('.btn-dc, footer a').forEach(function (a) { a.href = d; });

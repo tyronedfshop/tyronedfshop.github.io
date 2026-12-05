@@ -60,15 +60,22 @@
       "imagePosition": "center",
       "imageTransform": "scaleX(-1)",
       "imageOrigin": "center"
-    },    {
+    },
+    {
       "name": "ACC CLONE 30M",
       "badge": "ACC CLONEXU",
       "vip": false,
       "status": "Còn hàng",
       "desc": "Lv 33-55, phù hợp kéo lão bản hoặc ship xu, hoặc trải nghiệm trang bị cao cấp mà không lo thiếu xu.",
       "specs": [
-        { "label": "Tài sản sẵn có", "value": "30,000,000" },
-        { "label": "Tình trạng", "value": "Còn hàng" }
+        {
+          "label": "Tài sản sẵn có",
+          "value": "30,000,000"
+        },
+        {
+          "label": "Tình trạng",
+          "value": "Còn hàng"
+        }
       ],
       "features": [
         "Acc cày sạch 100%, không phần mềm thứ 3",
@@ -131,6 +138,92 @@
       "imagePosition": "center",
       "imageTransform": "translateX(12%) scale(1.12)",
       "imageOrigin": "right center"
+    }
+  ],
+  "gunsTitle": "CODE SÚNG THẦN KHÍ",
+  "gunsSub": "Kho mã cấu hình súng miễn phí. Bấm Xem, chọn súng rồi sao chép dán vào game.",
+  "gunGroups": [
+    "Thần khí",
+    "Thần khí Hipfire"
+  ],
+  "guns": [
+    {
+      "name": "MK4 Submachine Gun",
+      "tag": "Thần khí Hipfire",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6M1LCCG07BHGORFKITL9C"
+    },
+    {
+      "name": "AKM Assault Rifle",
+      "tag": "Thần khí Hipfire",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6LR4O3K07BHN5P3OFB85V"
+    },
+    {
+      "name": "MK4 Submachine Gun",
+      "tag": "Thần khí",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6LQVAU007BHN5P3OFB85V"
+    },
+    {
+      "name": "MK47 Assault Rifle",
+      "tag": "Thần khí",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6M1NLR807BHGORFKITL9C"
+    },
+    {
+      "name": "P90 Submachine Gun",
+      "tag": "Thần khí",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6LNS02407BHJOOK61HDH5"
+    },
+    {
+      "name": "K416 Assault Rifle",
+      "tag": "Thần khí",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6LNR0T007BHJOOK61HDH5"
+    },
+    {
+      "name": "KC17 Assault Rifle",
+      "tag": "Thần khí",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6LS5U5G07BHGKL9ASIH2B"
+    },
+    {
+      "name": "SVD Sniper Rifle",
+      "tag": "Thần khí",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6LTQV5807BHJDE2BA7B1F"
+    },
+    {
+      "name": "M7 Battle Rifle",
+      "tag": "Thần khí",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6LUI02G0CVO4B3PRS9EDM"
+    },
+    {
+      "name": "AR-57 Assault Rifle",
+      "tag": "Thần khí",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6LV0T3S07BHNT3SVCH2G2"
+    },
+    {
+      "name": "AN-94 Assault Rifle",
+      "tag": "Thần khí",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6LVANH807BHNT3SVCH2G2"
+    },
+    {
+      "name": "K437 Assault Rifle",
+      "tag": "Thần khí",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6M168B807BHGVBU6R1HPP"
+    },
+    {
+      "name": "M7 Battle Rifle",
+      "tag": "Thần khí",
+      "desc": "Chiến Dịch (Thoát Hiểm)",
+      "code": "6M1H6PG07BHGORFKITL9C"
     }
   ]
 }
